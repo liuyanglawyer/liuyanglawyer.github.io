@@ -348,6 +348,11 @@
     });
   }
 
+  var CAT_DESC = {
+    '专家观点': '本栏目收录法学专家、技术专家与同行的授权文章、讲座实录与访谈，观点仅代表作者本人。',
+    '交流活动': '本栏目收录论坛发言、高校授课、受聘荣誉与同行交流等活动记录。'
+  };
+
   function categoryView(name) {
     var host = el('div', {});
     return Store.list({ category: name, size: 200 }).then(function (res) {
@@ -357,6 +362,15 @@
         el('h2', {}, [txt('分类：' + name)]),
         el('span', { class: 'hint', text: res.total + ' 篇' })
       ]));
+      if (CAT_DESC[name]) {
+        w.appendChild(el('p', { class: 'hint', style: 'margin:-8px 0 22px', text: CAT_DESC[name] }));
+      }
+      if (!res.list.length) {
+        w.appendChild(el('div', { class: 'empty' }, [
+          el('b', { text: '本栏目暂无文章' }),
+          el('div', { text: name === '专家观点' ? '专家、同行的授权文章将陆续收录于此。' : '相关文章将陆续收录于此。' })
+        ]));
+      }
       var grid = el('div', { class: 'grid' });
       res.list.forEach(function (p) { grid.appendChild(postCard(p)); });
       w.appendChild(grid);

@@ -29,9 +29,15 @@
   /* ---------- 页头 ---------- */
   function buildHeader(r) {
     var nav = U.$('.nav');
-    var links = [['#/', '首页'], ['#/tags', '全部文章'], ['#/category/' + encodeURIComponent('交流活动'), '交流活动'], ['#/about', '关于律师'], ['#/admin', '管理']];
+    var CAT1 = '交流活动', CAT2 = '专家观点';
+    var links = [['#/', '首页'], ['#/tags', '全部文章'],
+      ['#/category/' + encodeURIComponent(CAT1), CAT1],
+      ['#/category/' + encodeURIComponent(CAT2), CAT2],
+      ['#/about', '关于律师'], ['#/admin', '管理']];
     var active = '';
-    if (r.segs[0] === 'category' && r.segs[1] && decodeURIComponent(r.segs[1]) === '交流活动') active = links[2][0];
+    var cat = (r.segs[0] === 'category' && r.segs[1]) ? r.segs[1] : '';
+    if (cat === CAT1) active = links[2][0];
+    else if (cat === CAT2) active = links[3][0];
     else if (r.segs[0] === 'post' || r.segs[0] === 'tag' || r.segs[0] === 'category' || r.segs[0] === 'tags') active = '#/tags';
     else if (r.segs[0] === 'about') active = '#/about';
     else if (r.segs[0] === 'admin') active = '#/admin';

@@ -8,7 +8,7 @@
   'use strict';
 
   var U = window.LB.utils, CFG = window.LB.config, LS = U.LS, IDB = U.IDB;
-  var POSTS_KEY = 'lb_posts_v5', ASSET_KEY = 'lb_assets_meta_v1', SESSION_KEY = 'lb_session_v1';
+  var POSTS_KEY = 'lb_posts_v6', ASSET_KEY = 'lb_assets_meta_v1', SESSION_KEY = 'lb_session_v1';
 
   /* ---------------- 规范化 ---------------- */
   function norm(p, idx) {
